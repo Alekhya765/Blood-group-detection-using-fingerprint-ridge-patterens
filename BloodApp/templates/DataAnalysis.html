@@ -1,0 +1,206 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Blood Group Prediction - Data Analysis</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url("{% static 'images/5.jpg' %}") center/cover fixed;
+            min-height: 100vh;
+        }
+
+        a { text-decoration: none; }
+
+        /* ================= HEADER ================= */
+        .header-vibrant {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #1A237E;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title h1 {
+            font-size: 1.8em;
+            color: #FFC107;
+            font-weight: 800;
+        }
+
+        .header-title small {
+            font-size: 0.85em;
+            color: #BBDEFB;
+        }
+
+        .nav-vibrant {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-buttons button {
+            background-color: #FFC107;
+            color: #1A237E;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .nav-buttons button:hover {
+            background-color: #FFB300;
+        }
+
+        /* ================= CONTENT ================= */
+        .content-area {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .content-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-top: 5px solid #03A9F4;
+        }
+
+        .content-title {
+            text-align: center;
+            font-size: 1.8em;
+            color: #1A237E;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        /* DESCRIPTION */
+        .analysis-info {
+            background: #F5F7FF;
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+        }
+
+        .analysis-info p {
+            font-size: 1em;
+            color: #333;
+            line-height: 1.7;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .analysis-info strong {
+            color: #1A237E;
+        }
+
+        /* GRAPH */
+        .graph-section {
+            text-align: center;
+        }
+
+        .graph-section img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        footer {
+            background: #1A237E;
+            color: #BBDEFB;
+            text-align: center;
+            padding: 18px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header-vibrant">
+    <div class="header-title">
+        <h1>Blood Group Prediction</h1>
+        <small>Data Analysis</small>
+    </div>
+
+    <nav class="nav-vibrant">
+        <div class="nav-buttons">
+            <a href="UserHome"><button>Home</button></a>
+            <a href="Predict"><button>Prediction</button></a>
+            <a href="DataAnalysis"><button>Data Analysis</button></a>
+        
+            <a href="About"><button>About</button></a>
+            <a href="Logout"><button>Logout</button></a>
+        </div>
+    </nav>
+</header>
+
+<!-- ================= CONTENT ================= -->
+<div class="content-area">
+    <div class="content-card">
+
+        <div class="content-title">
+            Blood Group Dataset Analysis
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="analysis-info">
+            <p>
+                The Data Analysis module provides an overview of the blood group
+                distribution present in the dataset used for training and evaluation.
+                Each blood group is organized into a separate folder, and the total
+                number of images in each folder represents the sample count for that
+                category.
+            </p>
+
+            <p>
+                The bar chart below is generated dynamically by reading the dataset
+                directory structure and counting the number of fingerprint images
+                available for each blood group. This analysis helps identify class
+                imbalance and ensures fair and reliable model training.
+            </p>
+
+            <p>
+                Understanding the dataset distribution is crucial for improving
+                prediction accuracy and avoiding bias toward any specific blood group.
+            </p>
+        </div>
+
+        <!-- GRAPH -->
+        <div class="graph-section">
+            <img src="data:image/png;base64,{{ img }}" alt="Blood Group Distribution Graph">
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Blood Group Prediction Research
+</footer>
+
+</body>
+</html>

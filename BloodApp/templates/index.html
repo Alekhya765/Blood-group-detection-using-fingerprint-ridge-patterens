@@ -1,0 +1,394 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Blood Group Prediction</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- General Reset & Base Styles (Font: Poppins) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background: url("{% static 'images/5.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #333;
+    min-height: 100vh;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- Header Bar (Classic Navy) --- */
+.header-vibrant {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background-color: #1A237E; /* Classic Navy Blue */
+    color: white;
+    padding: 20px 5%;
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title {
+    line-height: 1;
+}
+
+.header-title h1 {
+    font-size: 2em;
+    color: #FFC107; /* Bright Gold Accent */
+    font-weight: 800;
+}
+
+.header-title small {
+    display: block;
+    font-size: 0.8em;
+    color: #BBDEFB; /* Light Gray-Blue */
+    margin-top: 5px;
+    font-weight: 400;
+}
+
+/* --- Navigation Buttons (Gold Fill, Rounded) --- */
+.nav-vibrant {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-vibrant button {
+    background-color: #FFC107; /* Bright Gold */
+    color: #1A237E; /* Navy Text */
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px; /* Pill shape */
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow:none;
+}
+
+.nav-vibrant button:hover {
+    background-color: #FFB300; /* Dark Gold on hover */
+    color: #1A237E;
+    box-shadow:none;
+}
+
+/* --- Main Content Layout (Two Column) --- */
+.main-content-split {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 66% / 33% split */
+    gap: 30px;
+}
+
+/* --- Content Sections (Clean, White Cards) --- */
+.card-contrast {
+    background-color: none;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow:none;
+    border-top: 5px solid #03A9F4; /* Sky Blue Accent */
+}
+
+.section-title {
+    font-size: 1.8em;
+    color: #1A237E; /* Navy Title */
+    margin-bottom: 25px;
+    font-weight: 800;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #FFC107; /* Gold Underline */
+    display: inline-block;
+}
+
+.card-text p {
+    color: black;
+    margin-bottom: 20px;
+    text-align: justify;
+    line-height: 1.7;
+    font-weight: 700;   /* Bold */
+}
+
+.card-text strong {
+    font-weight: 700;
+    color: #1A237E; /* Navy Text for strong */
+}
+
+/* --- Highlights/List Styling (Right Column Stack) --- */
+.right-column-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.highlights-list {
+    list-style: none;
+    padding: 0;
+}
+
+.highlights-list li {
+    margin-bottom: 15px;
+    padding-left: 30px;
+    position: relative;
+    font-weight: 600;
+    color: #333;
+}
+
+.highlights-list li::before {
+    content: '⭐'; /* Star icon */
+    position: absolute;
+    left: 0;
+    color: #FFC107; /* Gold Star */
+    font-size: 1.1em;
+    top: 0;
+}
+
+/* --- Prediction Form Styling (If it were here) --- */
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #1A237E; /* Navy Label */
+    font-size: 0.95em;
+}
+
+.form-group select, .form-group input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    background-color: #fcfcfc;
+    transition: border-color 0.2s ease;
+}
+
+.form-group select:focus, .form-group input[type="file"]:focus {
+    border-color: #FFC107; /* Gold Focus */
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 193, 7, 0.5);
+}
+
+.submit-button {
+    display: block;
+    width: 100%;
+    background-color: #03A9F4; /* Sky Blue Button */
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 15px rgba(3, 169, 244, 0.4);
+    margin-top: 25px;
+}
+
+.submit-button:hover {
+    background-color: #0288D1; /* Darker Sky Blue on hover */
+}
+
+/* --- Right Column Callout Card --- */
+.card-contrast:last-child:not(.aside-card) {
+    background-color: #FFC107 !important; /* Bright Gold */
+    color: #1A237E; /* Navy Text */
+    border-top: 5px solid white;
+    text-align: center;
+    padding: 35px;
+}
+
+
+/* --- Footer --- */
+footer {
+    background-color: #1A237E; /* Classic Navy Footer */
+    color: #BBDEFB; /* Light Gray-Blue */
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9em;
+    margin-top: 50px;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .main-content-split {
+        grid-template-columns: 1fr; /* Single column layout */
+        gap: 20px;
+    }
+    .header-vibrant {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .nav-vibrant {
+        width: 100%;
+        justify-content: center;
+    }
+}
+/* --- Hamburger Menu --- */
+.menu-icon {
+    font-size: 28px;
+    cursor: pointer;
+    color: #FFC107;
+    user-select: none;
+}
+
+/* Dropdown menu */
+.menu-dropdown {
+    position: absolute;
+    top: 75px;
+    right: 5%;
+    background-color: #1A237E;
+    border-radius: 10px;
+    display: none;
+    flex-direction: column;
+    min-width: 180px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    overflow: hidden;
+    z-index: 2000;
+}
+
+.menu-dropdown a {
+    padding: 14px 20px;
+    color: white;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.3s;
+}
+
+.menu-dropdown a:hover {
+    background-color: #FFC107;
+    color: #1A237E;
+}
+
+.menu-dropdown a:last-child {
+    border-bottom: none;
+}
+
+    </style>
+</head>
+<body>
+
+    <header class="header-vibrant">
+        <div class="header-title">
+            <h1>Blood Group Prediction</h1>
+            <small>Non-Invasive Blood Typing Platform</small>
+        </div>
+
+        <nav class="nav-vibrant">
+            <a href="AdminLogin">
+                <button>ADMIN</button>
+            </a>
+            <a href="UserLogin">
+                <button>USER LOGIN</button>
+            </a>
+            <a href="UserRegister">
+                <button>REGISTER</button>
+            </a>
+        
+
+
+    <!-- Hamburger Menu -->
+    <div class="menu-icon" onclick="toggleMenu()">
+        &#9776;
+    </div>
+
+    <!-- Hidden Menu -->
+    <div class="menu-dropdown" id="menuDropdown">
+        <a href="AdminLogin">ADMIN</a>
+        <a href="UserLogin">USER LOGIN</a>
+        <a href="UserRegister">REGISTER</a>
+    </div>
+
+</nav>
+
+    </header>
+
+    <main class="main-content-split">
+
+    <section class="card-contrast">
+        <h2 class="section-title">The Science of Prediction</h2>
+
+        <div class="card-text">
+            <p>
+                This system utilizes a highly innovative and **non-invasive** approach
+                to identify an individual's blood group. The method relies on the 
+                scientific correlation between genetic factors influencing 
+                **dermatoglyphic fingerprint patterns** and blood type. This eliminates 
+                the need for traditional, intrusive blood sampling.
+            </p>
+
+            <p>
+                Our system integrates advanced **Machine Learning (ML)** models 
+                with sophisticated **Image Processing** capabilities. The algorithm 
+                analyzes minute details of the fingerprint's ridge density, loops, 
+                and whorls to accurately predict the corresponding ABO and Rh factors.
+                
+            </p>
+            
+            <p>
+                Designed for **rapid deployment**, this technology is ideal for 
+                critical scenarios such as mass screening, emergency triage, and 
+                remote medical missions where quick, non-contaminating identification 
+                of blood type is essential.
+            </p>
+        </div>
+        
+       
+
+    </section>
+
+    <div class="right-column-stack">
+        
+        <aside class="card-contrast">
+            <h2 class="section-title" style="font-size: 1.5em;">Key Advantages</h2>
+
+            <ul class="highlights-list">
+                <li>Zero Contamination / Non-Invasive.</li>
+                <li>Fast, ML-Driven Prediction Engine.</li>
+                <li>Highly Accurate Biometric Correlation.</li>
+                <li>Dedicated User and Administrator Modules.</li>
+                <li>Crucial for Emergency Healthcare Logistics.</li>
+            </ul>
+        </aside>
+        
+        <div class="card-contrast" style="background-color: #FF9800; color: white; border-top: 5px solid white; text-align: center; padding: 35px;">
+            <p style="font-weight: 800; font-size: 1.2em; line-height: 1.5;">
+                Need Immediate Access? Log in or Register your account now.
+            </p>
+        </div>
+    </div>
+
+
+</main>
+
+
+    <footer>
+        <p>&copy; 2025 Blood Group Prediction Research. Innovation in Healthcare Screening.</p>
+    </footer>
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("menuDropdown");
+    menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+}
+</script>
+
+</body>
+</html>

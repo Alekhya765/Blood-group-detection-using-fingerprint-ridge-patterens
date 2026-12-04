@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Prediction Results</title>
+    <meta charset="utf-8">
+
+    <style>
+        body {
+            font-family: Poppins, sans-serif;
+            background: #f2f4ff;
+        }
+
+        .content-area {
+            max-width: 1000px;
+            margin: 60px auto;
+        }
+
+        .content-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            border-top: 5px solid #03A9F4;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .content-title {
+            text-align: center;
+            font-size: 1.8em;
+            color: #1A237E;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .io-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .io-box {
+            text-align: center;
+        }
+
+        .io-box h3 {
+            color: #1A237E;
+            margin-bottom: 15px;
+        }
+
+        .io-box img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .prediction {
+            font-size: 1.3em;
+            font-weight: 800;
+            color: #D32F2F;
+            margin-bottom: 15px;
+        }
+
+        .no-data {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #1A237E;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="content-area">
+    <div class="content-card">
+
+        <div class="content-title">
+            Previous Prediction Result
+        </div>
+
+        {% if input_image and prediction and output_image %}
+
+        <div class="io-grid">
+
+            <!-- INPUT IMAGE -->
+            <div class="io-box">
+                <h3>Uploaded Fingerprint Image</h3>
+                <img src="{% static input_image %}" alt="Input Image">
+            </div>
+
+            <!-- OUTPUT IMAGE -->
+            <div class="io-box">
+                <h3>Prediction Output</h3>
+                <div class="prediction">{{ prediction }}</div>
+                <img src="data:image/png;base64,{{ output_image }}" alt="Output Image">
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-data">
+            No previous prediction found.<br>
+            Please perform prediction first.
+        </div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>

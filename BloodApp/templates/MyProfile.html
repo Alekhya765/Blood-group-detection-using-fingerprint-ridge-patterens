@@ -1,0 +1,155 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My Profile</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url("{% static 'images/5.jpg' %}") center/cover fixed;
+            min-height: 100vh;
+        }
+
+        a { text-decoration: none; }
+
+        /* HEADER */
+        .header-vibrant {
+            background-color: #1A237E;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .header-title h1 {
+            color: #FFC107;
+            font-weight: 800;
+        }
+
+        .nav-buttons button {
+            background: #FFC107;
+            color: #1A237E;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        /* CONTENT */
+        .content-area {
+            max-width: 900px;
+            margin: 70px auto;
+            padding: 0 20px;
+        }
+
+        .content-card {
+            background: rgba(255,255,255,0.95);
+            padding: 40px;
+            border-radius: 12px;
+            border-top: 5px solid #03A9F4;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .content-title {
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: 800;
+            color: #1A237E;
+            margin-bottom: 30px;
+        }
+
+        /* PROFILE TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: 600;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ccc;
+            text-align: left;
+        }
+
+        th {
+            background: #F5F7FF;
+            color: #1A237E;
+            width: 30%;
+        }
+
+        td {
+            color: #333;
+        }
+
+        footer {
+            background: #1A237E;
+            color: #BBDEFB;
+            text-align: center;
+            padding: 18px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header-vibrant">
+    <div class="header-title">
+        <h1>Blood Group Prediction</h1>
+    </div>
+    <nav class="nav-buttons">
+        <a href="UserHome"><button>Home</button></a>
+        <a href="Predict"><button>Prediction</button></a>
+        <a href="DataAnalysis"><button>Data Analysis</button></a>
+        <a href="MyProfile"><button>My Profile</button></a>
+        <a href="Logout"><button>Logout</button></a>
+    </nav>
+</header>
+
+<div class="content-area">
+    <div class="content-card">
+
+        <div class="content-title">
+            My Profile
+        </div>
+
+        {% if user %}
+        <table>
+            <tr>
+                <th>Name</th>
+                <td>{{ user.0 }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ user.1 }}</td>
+            </tr>
+            <tr>
+                <th>Username</th>
+                <td>{{ user.2 }}</td>
+            </tr>
+        </table>
+        {% else %}
+            <p style="text-align:center;color:red;font-weight:700;">
+                User profile not found
+            </p>
+        {% endif %}
+
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Blood Group Prediction Research
+</footer>
+
+</body>
+</html>
